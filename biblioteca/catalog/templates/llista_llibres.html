@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Tots els llibres — Biblioteca{% endblock %}
+
+{% block content %}
+    <h1>Catàleg de llibres</h1>
+
+    <form method="get" action="{% url 'llista_llibres' %}">
+        <label for="genere">Gènere</label>
+        <select id="genere" name="genere">
+            <option value="">Tots els gèneres</option>
+            {% for valor, etiqueta in generes %}
+                <option value="{{ valor }}"{% if valor == genere_seleccionat %} selected{% endif %}>{{ etiqueta }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Filtra</button>
+    </form>
+
+    <p>Total: {{ llibres|length }} llibres</p>
+
+    {% if llibres %}
+        <table border="1" cellpadding="8">
+            <thead>
+                <tr>
+                    <th scope="col">Títol</th>
+                    <th scope="col">Autor</th>
+                    <th scope="col">Any</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">Pàgines</th>
+                    <th scope="col">Descripció</th>
+                    <th scope="col">Gènere</th>
+                    <th scope="col">Disponible</th>
+                    <th scope="col">Data d'addició</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for llibre in llibres %}
+                    <tr>
+                        <td>{{ llibre.titol }}</td>
+                        <td>{{ llibre.autor }}</td>
+                        <td>{{ llibre.any_publicacio }}</td>
+                        <td>{{ llibre.isbn }}</td>
+                        <td>{{ llibre.pagines }}</td>
+                        <td>{{ llibre.descripcio }}</td>
+                        <td>{{ llibre.get_genere_display }}</td>
+                        <td>
+                            {% if llibre.disponible %}
+                                <span class="disponible">Sí</span>
+                            {% else %}
+                                <span class="no-disponible">No</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ llibre.data_addicio|date:"d/m/Y H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% elif genere_seleccionat %}
+        <p>No hi ha cap llibre d'aquest gènere.</p>
+    {% else %}
+        <p>No hi ha cap llibre al catàleg.</p>
+    {% endif %}
+{% endblock %}

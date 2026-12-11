@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Inici — Biblioteca{% endblock %}
+
+{% block content %}
+    <h1>Benvingut a la Biblioteca!</h1>
+    <p>{{ missatge }}</p>
+
+    <h2>Estadístiques</h2>
+    <ul>
+        <li>Total de llibres: <strong>{{ stats.total }}</strong></li>
+        <li>Disponibles: <strong>{{ stats.disponibles }}</strong></li>
+        <li>No disponibles: <strong>{{ stats.no_disponibles }}</strong></li>
+    </ul>
+
+    <a href="{% url 'llista_llibres' %}">Veure tots els llibres →</a>
+{% endblock %}
