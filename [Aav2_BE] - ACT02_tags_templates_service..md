@@ -23,15 +23,15 @@
 
 1. Quin tag has usat per iterar sobre la llista de llibres? Per a què serveix `{% empty %}`?
 
-   > `{% for llibre in llibres %}` recorre els llibres i genera una fila per a cadascun. Dins d'un `{% for %}`, el bloc `{% empty %}` es mostra quan la col·lecció és buida. En aquesta plantilla, el missatge de llista buida es mostra amb l'`{% else %}` de `{% if llibres %}`.
+   > `{% for llibre in llibres %}` recorre els llibres i genera una fila per a cadascun. Dins d'un `{% for %}`, el bloc `{% empty %}` es mostra quan la col·lecció esta buida.
 
 2. Quan uses `{% extends %}`, quin bloc has de definir perquè es mostri el contingut de la plantilla filla? Què passa si no el defineixes?
 
-   > La plantilla filla defineix `{% block content %}` perquè el seu contingut aparegui dins del `<main>` de `base.html`. Si la filla omet el bloc, Django manté el contingut que la plantilla base defineix per a aquell bloc. En aquest cas, el `<main>` queda buit.
+   > La plantilla filla defineix `{% block content %}` perquè el seu contingut aparegui dins del `<main>` de `base.html`. Si la filla omet el bloc, Django manté el contingut que la plantilla base ha definit per a aquell bloc. En aquest cas, el `<main>` queda buit.
 
 3. Com s'obté el paràmetre? Quina diferència hi ha entre `request.GET.get()` i `request.GET['clau']`?
 
-   > La vista fa servir `request.GET.get('genere', '')`. Si falta la clau, `.get()` retorna el valor per defecte que li passes (`''` en aquest cas, o `None` si no n'indiques cap). Amb `request.GET['genere']`, una clau absent provoca `MultiValueDictKeyError`, que és una subclasse de `KeyError`. [Documentació de Django sobre `QueryDict`](https://docs.djangoproject.com/en/5.1/ref/request-response/#django.http.QueryDict.get)
+   > La vista fa servir `request.GET.get('genere', '')`. Si falta la clau, `.get()` retorna el valor per defecte que li passes (`''` en aquest cas, o `None` si no n'indiques cap). Amb `request.GET['genere']`, una clau absent provoca `MultiValueDictKeyError`, que és una subclasse de `KeyError`.
 
 4. Com es mostren tots els llibres si no s'especifica cap gènere?
 
