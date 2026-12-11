@@ -40,10 +40,10 @@ RA3. Escriu blocs de sentències embeguts en llenguatges de marques, seleccionan
 #### Moodle
 - Entregar l'enllaç del repositori.
 - Enllaç del video mostrant les funcionalitats demanades i la taula amb els seus registres a pgAdmin.
-    - S'entrega l'enllaç del video a aquest mateix fitxer.
+  - S'entrega l'enllaç del video a aquest mateix fitxer.
 
 - Repositori [djangoMVT_QMI](https://github.com/ikerquintela/djangoMVT_QMI)
-- Enllaç del vídeo pendent d'afegir.
+- Enllaç video: https://drive.google.com/file/d/1h9efKHp9jZN68-nMFj3GSyi9C4u4jufp/view?usp=sharing
 
 #### Github (issue)
 Crear issue a Github i posar aquestes tasques indicant quines s'han aconseguit fer. Copiar la issue del .md i no del preview:
