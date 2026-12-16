@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ autor }} — Biblioteca{% endblock %}
+
+{% block content %}
+    <h1>{{ autor }}</h1>
+    {% if autor.nacionalitat %}
+        <p><strong>Nacionalitat:</strong> {{ autor.nacionalitat }}</p>
+    {% endif %}
+    {% if autor.data_naixement %}
+        <p><strong>Data de naixement:</strong> {{ autor.data_naixement|date:'d/m/Y' }}</p>
+    {% endif %}
+
+    <h2>Llibres de l'autor</h2>
+    <ul>
+        {% for llibre in autor.llibres.all %}
+            <li><a href="{% url 'detall_llibre' llibre.pk %}">{{ llibre.titol }}</a></li>
+        {% empty %}
+            <li>Aquest autor encara no té llibres al catàleg.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'llista_autors' %}">← Tornar als autors</a>
+{% endblock %}

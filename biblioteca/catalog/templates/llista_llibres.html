@@ -6,11 +6,11 @@
     <h1>Catàleg de llibres</h1>
 
     <form method="get" action="{% url 'llista_llibres' %}">
-        <label for="genere">Gènere</label>
-        <select id="genere" name="genere">
-            <option value="">Tots els gèneres</option>
-            {% for valor, etiqueta in generes %}
-                <option value="{{ valor }}"{% if valor == genere_seleccionat %} selected{% endif %}>{{ etiqueta }}</option>
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria">
+            <option value="">Totes les categories</option>
+            {% for categoria in categories %}
+                <option value="{{ categoria.nom }}"{% if categoria.nom == categoria_seleccionada %} selected{% endif %}>{{ categoria.nom }}</option>
             {% endfor %}
         </select>
         <button type="submit">Filtra</button>
@@ -27,36 +27,42 @@
                     <th scope="col">Any</th>
                     <th scope="col">ISBN</th>
                     <th scope="col">Pàgines</th>
-                    <th scope="col">Descripció</th>
-                    <th scope="col">Gènere</th>
-                    <th scope="col">Disponible</th>
+                    <th scope="col">Categories</th>
+                    <th scope="col">Estat</th>
+                    <th scope="col">Exemplars</th>
                     <th scope="col">Data d'addició</th>
                 </tr>
             </thead>
             <tbody>
                 {% for llibre in llibres %}
                     <tr>
-                        <td>{{ llibre.titol }}</td>
-                        <td>{{ llibre.autor }}</td>
+                        <td><a href="{% url 'detall_llibre' llibre.pk %}">{{ llibre.titol }}</a></td>
+                        <td><a href="{% url 'detall_autor' llibre.autor_id %}">{{ llibre.autor }}</a></td>
                         <td>{{ llibre.any_publicacio }}</td>
                         <td>{{ llibre.isbn }}</td>
                         <td>{{ llibre.pagines }}</td>
-                        <td>{{ llibre.descripcio }}</td>
-                        <td>{{ llibre.get_genere_display }}</td>
                         <td>
-                            {% if llibre.disponible %}
-                                <span class="disponible">Sí</span>
+                            {% for categoria in llibre.categories.all %}
+                                {{ categoria.nom }}{% if not forloop.last %}, {% endif %}
+                            {% empty %}
+                                Sense categoria
+                            {% endfor %}
+                        </td>
+                        <td>
+                            {% if llibre.estat == 'disponible' %}
+                                <span class="disponible">{{ llibre.get_estat_display }}</span>
                             {% else %}
-                                <span class="no-disponible">No</span>
+                                <span class="no-disponible">{{ llibre.get_estat_display }}</span>
                             {% endif %}
                         </td>
+                        <td>{{ llibre.exemplars|default_if_none:'—' }}</td>
                         <td>{{ llibre.data_addicio|date:"d/m/Y H:i" }}</td>
                     </tr>
                 {% endfor %}
             </tbody>
         </table>
-    {% elif genere_seleccionat %}
-        <p>No hi ha cap llibre d'aquest gènere.</p>
+    {% elif categoria_seleccionada %}
+        <p>No hi ha cap llibre en aquesta categoria.</p>
     {% else %}
         <p>No hi ha cap llibre al catàleg.</p>
     {% endif %}

@@ -13,5 +13,14 @@
         <li>No disponibles: <strong>{{ stats.no_disponibles }}</strong></li>
     </ul>
 
+    <h2>Llibres per categoria</h2>
+    <ul>
+        {% for categoria, total in stats.per_categoria.items %}
+            <li>{{ categoria }}: <strong>{{ total }}</strong></li>
+        {% empty %}
+            <li>No hi ha llibres amb categories assignades.</li>
+        {% endfor %}
+    </ul>
+
     <a href="{% url 'llista_llibres' %}">Veure tots els llibres →</a>
 {% endblock %}
