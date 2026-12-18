@@ -355,16 +355,27 @@ Demana a la IA:
 
 1. Ha usat la IA `annotate` i `Count`? Explica amb les teves paraules com funciona aquesta consulta.
 
-   > `annotate(total_llibres=Count('llibres'))` afegeix a cada autor el nombre de llibres que hi té relacionats. PostgreSQL calcula el recompte i `order_by('-total_llibres')` posa primer els autors que tenen més llibres.
+   > Sí. `annotate(total_llibres=Count('llibres'))` afegeix a cada autor un recompte dels llibres relacionats mitjançant `related_name='llibres'`. El recompte el calcula la base de dades, i `order_by('-total_llibres')` ordena els autors de més a menys llibres.
 
 2. Quina diferència hi ha entre `on_delete=CASCADE` i `on_delete=PROTECT`? En quins casos usaries cada un?
 
-   > `CASCADE` esborra els registres dependents, com els elements d'una llista que s'elimina. `PROTECT` impedeix esborrar un registre mentre altres l'hi referenciïn. A la biblioteca, impedeix esborrar un autor que encara té llibres al catàleg.
+   > Amb `CASCADE`, si s'esborra el registre referenciat, Django també esborra els registres dependents. Amb `PROTECT`, Django impedeix esborrar-lo mentre hi hagi registres que el referenciïn. Faria servir `CASCADE` quan els dependents no tinguin sentit sense el registre pare, i `PROTECT` per conservar dades importants; per exemple, per evitar esborrar un autor que encara té llibres al catàleg.
 
 3. La taula de la relació ManyToMany, qui la crea? Com s'anomena a la base de dades?
 
-   > Django crea la taula intermèdia quan s'aplica la migració del `ManyToManyField`. La taula es diu `catalog_llibre_categories` i relaciona `llibre_id` amb `categoria_id`.
+   > Django crea la taula intermèdia automàticament quan s'aplica la migració del `ManyToManyField`. En aquest cas s'anomena `catalog_llibre_categories` i relaciona les taules amb les columnes `llibre_id` i `categoria_id`.
 
 4. Modifica la consulta de la IA per filtrar només els autors que tinguin més de 2 llibres.
 
-   > Després d'`annotate`, el filtre `.filter(total_llibres__gt=2)` retorna els autors amb tres llibres o més. A la pàgina d'autors, es pot activar amb `?mes_de_dos=1`.
+   > Després d'`annotate`, afegiria `.filter(total_llibres__gt=2)`. Així, la consulta només retorna autors amb tres llibres o més:
+
+   ```python
+   from django.db.models import Count
+
+   autors = (
+       Autor.objects
+       .annotate(total_llibres=Count('llibres'))
+       .filter(total_llibres__gt=2)
+       .order_by('-total_llibres')
+   )
+   ```
