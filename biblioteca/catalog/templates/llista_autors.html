@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Autors — Biblioteca{% endblock %}
+
+{% block content %}
+    <h1>Autors</h1>
+    {% if mes_de_dos %}
+        <p><a href="{% url 'llista_autors' %}">Veure tots els autors</a></p>
+    {% else %}
+        <p><a href="{% url 'llista_autors' %}?mes_de_dos=1">Veure els autors amb més de dos llibres</a></p>
+    {% endif %}
+
+    <ul>
+        {% for autor in autors %}
+            <li><a href="{% url 'detall_autor' autor.pk %}">{{ autor }}</a> · {{ autor.total_llibres }} {{ autor.total_llibres|pluralize:'llibre,llibres' }}</li>
+        {% empty %}
+            {% if mes_de_dos %}
+                <li>No hi ha cap autor amb més de dos llibres.</li>
+            {% else %}
+                <li>No hi ha cap autor al catàleg.</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+{% endblock %}
